@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Recuperar e-mail</title>
+    <link rel="stylesheet" href="recuperar_email.css" />
+  </head>
+  <body>
+    <main class="page-shell">
+      <section class="card">
+        <h2>Recuperar e-mail</h2>
+        <p class="lead">
+          Informe seu nome de usuário ou um e-mail alternativo para localizar o
+          e-mail associado à sua conta com segurança.
+        </p>
+
+        <form id="recoverEmailForm" novalidate>
+          <div class="input-group">
+            <label for="identifier">Nome de usuário:</label>
+            <input
+              type="text"
+              id="identifier"
+              name="identifier"
+              placeholder="Ex.: maria.souza"
+              autocomplete="username"
+            />
+          </div>
+
+          <div class="input-group">
+            <label for="altEmail">E-mail alternativo (opcional):</label>
+            <input
+              type="email"
+              id="altEmail"
+              name="altEmail"
+              placeholder="outro@email.com"
+              autocomplete="email"
+            />
+          </div>
+
+          <p id="message" class="message" role="status" aria-live="polite"></p>
+
+          <button type="submit">Buscar conta</button>
+        </form>
+
+        <div class="footer-links">
+          <a href="../login/login.html">Voltar para login</a>
+          <a href="recuperar_senha.html">Esqueci minha senha</a>
+        </div>
+      </section>
+    </main>
+
+    <script src="recuperar_email.js"></script>
+  </body>
+</html>

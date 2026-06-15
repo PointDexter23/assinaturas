@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Recuperar senha</title>
+    <link rel="stylesheet" href="recuperar_senha.css" />
+  </head>
+  <body>
+    <main class="page-shell">
+      <section class="card">
+        <h2>Recuperar senha</h2>
+        <p class="lead">
+          Informe o e-mail cadastrado para receber um link seguro e redefinir
+          sua senha em poucos passos.
+        </p>
+
+        <form id="recoverPasswordForm" novalidate>
+          <div class="input-group">
+            <label for="email">E-mail:</label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              placeholder="seu@email.com"
+              autocomplete="email"
+              required
+            />
+          </div>
+
+          <p id="message" class="message" role="status" aria-live="polite"></p>
+
+          <button type="submit">Enviar link</button>
+        </form>
+
+        <div class="footer-links">
+          <a href="../login/login.html">Voltar para login</a>
+          <a href="recuperar_email.html">Recuperar e-mail</a>
+        </div>
+      </section>
+    </main>
+
+    <script src="recuperar_senha.js"></script>
+  </body>
+</html>

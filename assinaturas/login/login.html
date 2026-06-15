@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Login</title>
+
+    <link rel="stylesheet" href="login.css" />
+  </head>
+  <body>
+    <canvas id="matrix"></canvas>
+
+    <div class="container">
+      <h2>Login</h2>
+
+      <form id="formLogin">
+        <div class="input-group">
+          <label>E-mail:</label>
+          <input type="email" id="emailLogin" required />
+        </div>
+
+        <div class="input-group">
+          <label>Senha:</label>
+          <input type="password" id="senhaLogin" required />
+        </div>
+
+        <p id="mensagemLogin" style="margin-bottom: 10px; font-size: 14px"></p>
+
+        <button type="submit">Entrar</button>
+
+        <div class="links-row">
+          <a href="../sistema/recuperar_senha.html">Recuperar senha</a>
+          <a href="../sistema/recuperar_email.html">Recuperar e-mail</a>
+        </div>
+
+        <div class="footer">
+          Não tem conta? <a href="../cadastro/cad.html">Cadastrar</a>
+        </div>
+      </form>
+    </div>
+
+    <script src="login.js"></script>
+  </body>
+</html>

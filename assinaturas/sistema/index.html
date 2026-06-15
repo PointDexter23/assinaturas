@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Controle de Assinaturas</title>
+    <link rel="stylesheet" href="sis.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="app-header">
+        <div>
+          <h1>Controle de Assinaturas</h1>
+          <p>Gerencie Netflix, Spotify, Amazon Prime e outros serviços.</p>
+        </div>
+        <div class="header-right">
+          <div class="user-profile">
+            <span id="userName">Usuário</span>
+          </div>
+          <div class="top-actions">
+            <button id="perfilButton" class="btn btn-secondary">Perfil</button>
+            <button id="logoutButton" class="btn btn-secondary">Sair</button>
+          </div>
+        </div>
+      </header>
+
+      <main class="app-main">
+        <section class="card form-card">
+          <h2>Nova assinatura</h2>
+          <form class="subscription-form">
+            <div class="form-grid">
+              <label>
+                Nome do serviço:
+                <input type="text" id="servicoNome" placeholder="Netflix" />
+              </label>
+              <label>
+                Valor mensal:
+                <input type="text" id="valorMensal" placeholder="29.90" />
+              </label>
+              <label>
+                Data de vencimento:
+                <input type="date" id="vencimento" />
+              </label>
+              <label>
+                Categoria:
+                <select id="categoria">
+                  <option>Streaming</option>
+                  <option>Software</option>
+                  <option>Jogos</option>
+                  <option>Educação</option>
+                </select>
+              </label>
+              <label>
+                Status:
+                <select id="status">
+                  <option>Ativa</option>
+                  <option>Cancelada</option>
+                </select>
+              </label>
+              <label class="favorite-option" for="favoritoCheckbox">
+                <input
+                  type="checkbox"
+                  id="favoritoCheckbox"
+                  class="favorite-checkbox"
+                />
+                <span class="favorite-star" aria-hidden="true"></span>
+                <span class="favorite-label">Marcar como favorito</span>
+              </label>
+            </div>
+
+            <div class="form-actions">
+              <button
+                type="button"
+                class="btn btn-primary"
+                id="salvarAssinatura"
+              >
+                Salvar assinatura
+              </button>
+              <button type="button" class="btn btn-secondary" id="limparForm">
+                Limpar
+              </button>
+            </div>
+            <p id="formMessage" class="form-message"></p>
+          </form>
+        </section>
+
+        <section class="card stats-card">
+          <h2>Resumo mensal</h2>
+          <div class="stats-grid">
+            <div class="stat-item">
+              <span>Total gasto:</span>
+              <strong id="totalGasto">R$ 0,00</strong>
+            </div>
+            <div class="stat-item">
+              <span>Assinaturas ativas:</span>
+              <strong id="assinaturasAtivas">0</strong>
+            </div>
+            <div class="stat-item">
+              <span>Vencem em 3 dias:</span>
+              <strong id="vencem3Dias">0</strong>
+            </div>
+          </div>
+        </section>
+
+        <section class="card table-card">
+          <div class="table-header">
+            <h2>Assinaturas cadastradas</h2>
+            <div class="table-actions">
+              <button class="btn" id="exportCsvButton">Exportar CSV</button>
+            </div>
+          </div>
+
+          <div class="filter-row">
+            <label>
+              Categoria:
+              <select id="categoriaFiltro">
+                <option>Todas</option>
+                <option>Streaming</option>
+                <option>Software</option>
+                <option>Jogos</option>
+              </select>
+            </label>
+            <label>
+              Status:
+              <select id="statusFiltro">
+                <option>Todos</option>
+                <option>Ativa</option>
+                <option>Cancelada</option>
+              </select>
+            </label>
+            <label>
+              Favorito:
+              <select id="favoritoFiltro">
+                <option value="Todos">Todos</option>
+                <option value="Favoritas">Somente favoritas</option>
+                <option value="NaoFavoritas">Somente não favoritas</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Serviço</th>
+                  <th>Valor</th>
+                  <th>Vencimento</th>
+                  <th>Categoria</th>
+                  <th>Status</th>
+                  <th>Favorito</th>
+                  <th>Ações</th>
+                </tr>
+              </thead>
+              <tbody id="assinaturasTabela"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+    <script src="sis.js"></script>
+  </body>
+</html>
